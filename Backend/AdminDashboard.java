@@ -1,10 +1,12 @@
 package Backend;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class AdminDashboard {
 
     private Admin admin;
+    private StudentDAO studentDAO = new StudentDAO(); 
     private Scanner sc = new Scanner(System.in);
 
     // Constructor
@@ -51,8 +53,24 @@ public class AdminDashboard {
               break;
 
             case 3:
-              System.out.println("View All Students Selected");
-              break;
+
+        System.out.println("\n===== ALL STUDENTS =====");
+
+        List<Student> students = studentDAO.getAllStudents();
+
+        if (students.isEmpty()) {
+          System.out.println("No Students Found!");
+                                }
+        else {
+
+          for (Student student : students) {
+              student.displayStudent();
+              System.out.println("-------------------------");
+                                    }
+
+              }
+
+        break;
 
             case 4:
               System.out.println("Add Teacher Selected");
