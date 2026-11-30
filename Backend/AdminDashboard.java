@@ -41,12 +41,49 @@ public class AdminDashboard {
           System.out.print("Enter your choice: ");
 
           int choice = sc.nextInt();
+          sc.nextLine();
 
           switch (choice) {
 
             case 1:
-              System.out.println("Add Student Selected");
-              break;
+    System.out.println("\n===== ADD STUDENT =====");
+
+    System.out.print("Enter Student Name: ");
+    String name = sc.nextLine();
+
+    System.out.print("Enter Student Email: ");
+    String email = sc.nextLine();
+
+    System.out.print("Enter Student Password: ");
+    String password = sc.nextLine();
+
+    System.out.print("Enter Gender (Male/Female): ");
+    String gender = sc.nextLine();
+
+    System.out.print("Enter Date of Birth (YYYY-MM-DD): ");
+    String dob = sc.nextLine();
+
+    // System.out.print("Enter Admission Date (YYYY-MM-DD): ");
+    // String admissionDate = sc.nextLine();
+
+    System.out.print("Enter Class ID: ");
+    int classId = sc.nextInt();
+    sc.nextLine();
+            boolean result = studentDAO.registerStudent(
+              name,
+              gender,
+              dob,
+              classId,
+              email,
+              password
+          );
+
+          if (result) {
+             System.out.println("Student Added Successfully!");
+          } else {
+              System.out.println("Unable to Add Student!");
+          }
+    break;
 
             case 2:
               System.out.println("Remove Student Selected");
