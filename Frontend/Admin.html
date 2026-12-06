@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-no-customizer">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | AHSS</title>
+  <link rel="icon" type="image/png" href="assets/img/ahss-logo.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/vendor/fonts/tabler-icons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <link rel="stylesheet" href="assets/css/prototype.css" />
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+</head>
+<body data-role="ADMIN">
+<div class="layout-wrapper layout-content-navbar"><div class="layout-container">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+    <div class="app-brand demo">
+      <a href="admin.html" class="app-brand-link">
+        <img src="assets/img/ahss-logo.png" alt="AHSS" width="42" height="42">
+        <span class="app-brand-text demo menu-text fw-bold ms-2" style="font-size:1rem;line-height:1.2">Al-Huda<br>Schooling System</span>
+      </a>
+      <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+        <i class="ti menu-toggle-icon d-none d-xl-block ti-sm align-middle"></i><i class="ti ti-x d-block d-xl-none ti-sm align-middle"></i>
+      </a>
+    </div>
+    <div class="menu-inner-shadow"></div>
+    <ul class="menu-inner py-1">
+      <li class="menu-item"><a href="#" class="menu-link" data-section="s-home"><i class="menu-icon tf-icons ti ti-smart-home"></i><div>Dashboard</div></a></li>
+
+      <li class="menu-header small text-uppercase"><span class="menu-header-text">Students</span></li>
+      <li class="menu-item"><a href="#" class="menu-link" data-section="s-add-student"><i class="menu-icon tf-icons ti ti-user-plus"></i><div>Add Student</div></a></li>
+      <li class="menu-item"><a href="#" class="menu-link" data-section="s-remove-student"><i class="menu-icon tf-icons ti ti-user-minus"></i><div>Remove Student</div></a></li>
+      <li class="menu-item"><a href="#" class="menu-link" data-section="s-students"><i class="menu-icon tf-icons ti ti-users"></i><div>View All Students</div></a></li>
+
+      <li class="menu-header small text-uppercase"><span class="menu-header-text">Teachers</span></li>
+      <li class="menu-item"><a href="#" class="menu-link" data-section="s-add-teacher"><i class="menu-icon tf-icons ti ti-user-plus"></i><div>Add Teacher</div></a></li>
+      <li class="menu-item"><a href="#" class="menu-link" data-section="s-remove-teacher"><i class="menu-icon tf-icons ti ti-user-minus"></i><div>Remove Teacher</div></a></li>
+      <li class="menu-item"><a href="#" class="menu-link" data-section="s-teachers"><i class="menu-icon tf-icons ti ti-id-badge-2"></i><div>View All Teachers</div></a></li>
+
+      <li class="menu-header small text-uppercase"><span class="menu-header-text">School</span></li>
+      <li class="menu-item"><a href="#" class="menu-link" data-section="s-classes"><i class="menu-icon tf-icons ti ti-school"></i><div>Manage Classes</div></a></li>
+      <li class="menu-item"><a href="#" class="menu-link" data-section="s-tatt"><i class="menu-icon tf-icons ti ti-calendar-event"></i><div>Mark Teacher Attendance</div></a></li>
+
+      <li class="menu-item mt-3"><a href="login.html" class="menu-link logout-link"><i class="menu-icon tf-icons ti ti-logout"></i><div>Logout</div></a></li>
+    </ul>
+  </aside>
+
+  <div class="layout-page">
+    <!-- ============ NAVBAR ============ -->
+    <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+      <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+        <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="ti ti-menu-2 ti-sm"></i></a>
+      </div>
+      <div class="navbar-nav-right d-flex align-items-center w-100">
+        <div><h5 class="mb-0" id="pageTitle">Dashboard</h5><small class="text-muted">Al-Huda Schooling System</small></div>
+        <ul class="navbar-nav flex-row align-items-center ms-auto">
+          <li class="nav-item me-3 text-end d-none d-sm-block">
+            <span class="fw-semibold d-block" id="userName">Admin One</span>
+            <small class="text-muted">Admin &middot; ID: <span id="userId">1</span></small>
+          </li>
+          <li class="nav-item"><div class="avatar avatar-online"><img src="assets/img/1.png" alt="Admin" class="h-auto rounded-circle"></div></li>
+          <li class="nav-item ms-3"><a class="btn btn-sm btn-outline-primary logout-link" href="login.html"><i class="ti ti-logout me-1"></i><span class="d-none d-sm-inline">Logout</span></a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="content-wrapper"><div class="container-xxl flex-grow-1 container-p-y">
+
+      <div id="toastBox"></div>
+
+      <!-- ===== DASHBOARD ===== -->
+      <section id="s-home" class="section d-none">
+        <div class="row g-4 mb-4">
+          <div class="col-12">
+            <div class="card welcome-card"><div class="card-body d-flex justify-content-between align-items-center">
+              <div><h3 class="text-white mb-2">Welcome back, <span data-name>Admin One</span>!</h3><p class="muted-white mb-0">Manage students, teachers, classes and attendance from one place.</p></div>
+              <i class="ti ti-shield-check welcome-icon"></i>
+            </div></div>
+          </div>
+          <div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body d-flex justify-content-between"><div><div class="stat-number" id="statStudents">0</div><div class="stat-label">Total Students</div></div><span class="stat-icon bg-soft-purple"><i class="ti ti-users"></i></span></div></div></div>
+          <div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body d-flex justify-content-between"><div><div class="stat-number" id="statTeachers">0</div><div class="stat-label">Total Teachers</div></div><span class="stat-icon bg-soft-green"><i class="ti ti-id-badge-2"></i></span></div></div></div>
+          <div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body d-flex justify-content-between"><div><div class="stat-number" id="statClasses">0</div><div class="stat-label">Classes</div></div><span class="stat-icon bg-soft-orange"><i class="ti ti-school"></i></span></div></div></div>
+          <div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body d-flex justify-content-between"><div><div class="stat-number" id="statPresent">0</div><div class="stat-label">Teachers Present Today</div></div><span class="stat-icon bg-soft-red"><i class="ti ti-calendar-event"></i></span></div></div></div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="card h-100"><h5 class="card-header">Quick Actions</h5><div class="card-body d-grid gap-2">
+              <button class="btn btn-outline-primary text-start" data-goto="s-add-student"><i class="ti ti-user-plus me-2"></i>Add Student</button>
+              <button class="btn btn-outline-primary text-start" data-goto="s-add-teacher"><i class="ti ti-user-plus me-2"></i>Add Teacher</button>
+              <button class="btn btn-outline-primary text-start" data-goto="s-classes"><i class="ti ti-school me-2"></i>Manage Classes</button>
+              <button class="btn btn-outline-primary text-start" data-goto="s-tatt"><i class="ti ti-calendar-event me-2"></i>Mark Teacher Attendance</button>
+            </div></div>
+          </div>
+          <div class="col-lg-7">
+            <div class="card h-100"><h5 class="card-header">Students per Class</h5><div class="table-responsive" id="classSummary"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ADD STUDENT ===== -->
+      <section id="s-add-student" class="section d-none">
+        <div class="card"><h5 class="card-header">Add Student</h5><div class="card-body">
+          <form id="studentForm" novalidate><div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="stName">Full name</label><input id="stName" class="form-control" placeholder="Full name"></div>
+            <div class="col-md-3"><label class="form-label" for="stGender">Gender</label><select id="stGender" class="form-select"><option value="">Select</option><option value="M">Male (M)</option><option value="F">Female (F)</option></select></div>
+            <div class="col-md-3"><label class="form-label" for="stDob">Date of birth</label><input id="stDob" type="date" class="form-control"></div>
+            <div class="col-md-6"><label class="form-label" for="stClass">Class</label><select id="stClass" class="form-select"></select></div>
+            <div class="col-md-6"><label class="form-label" for="stEmail">Email</label><input id="stEmail" type="email" class="form-control" placeholder="student@ahss.edu"></div>
+            <div class="col-md-6"><label class="form-label" for="stPass">Password</label><div class="input-group input-group-merge"><input id="stPass" type="password" class="form-control" placeholder="At least 6 characters"><span class="input-group-text cursor-pointer pw-toggle"><i class="ti ti-eye-off"></i></span></div></div>
+          </div>
+          <div class="mt-4 d-flex gap-2"><button class="btn btn-primary" type="submit"><i class="ti ti-device-floppy me-1"></i>Save Student</button><button class="btn btn-label-secondary" type="reset">Clear</button></div></form>
+        </div></div>
+      </section>
+
+      <!-- ===== REMOVE STUDENT ===== -->
+      <section id="s-remove-student" class="section d-none">
+        <div class="card"><h5 class="card-header">Remove Student</h5><div class="card-body pb-0">
+          <div class="toolbar mb-3"><input id="rmStSearch" class="form-control" placeholder="Search by name or ID"><select id="rmStClass" class="form-select"></select></div>
+        </div><div class="table-responsive" id="removeStudentTable"></div></div>
+      </section>
+
+      <!-- ===== VIEW ALL STUDENTS ===== -->
+      <section id="s-students" class="section d-none">
+        <div class="card"><div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2"><h5 class="mb-0">All Students <span class="badge bg-label-primary ms-1" id="studentCount">0</span></h5><button class="btn btn-primary btn-sm" data-goto="s-add-student"><i class="ti ti-plus me-1"></i>Add Student</button></div><div class="card-body pb-0">
+          <div class="toolbar mb-3"><input id="stSearch" class="form-control" placeholder="Search by name, ID or email"><select id="stFilter" class="form-select"></select></div>
+        </div><div class="table-responsive" id="studentTable"></div></div>
+      </section>
+
+      <!-- ===== ADD TEACHER ===== -->
+      <section id="s-add-teacher" class="section d-none">
+        <div class="card"><h5 class="card-header">Add Teacher</h5><div class="card-body">
+          <form id="teacherForm" novalidate><div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="thName">Full name</label><input id="thName" class="form-control" placeholder="Full name"></div>
+            <div class="col-md-6"><label class="form-label" for="thPhone">Phone</label><input id="thPhone" class="form-control" placeholder="0300-0000000"></div>
+            <div class="col-md-6"><label class="form-label" for="thEmail">Email</label><input id="thEmail" type="email" class="form-control" placeholder="teacher@ahss.edu"></div>
+            <div class="col-md-6"><label class="form-label" for="thPass">Password</label><div class="input-group input-group-merge"><input id="thPass" type="password" class="form-control" placeholder="At least 6 characters"><span class="input-group-text cursor-pointer pw-toggle"><i class="ti ti-eye-off"></i></span></div></div>
+          </div>
+          <div class="mt-4 d-flex gap-2"><button class="btn btn-primary" type="submit"><i class="ti ti-user-plus me-1"></i>Create Teacher</button><button class="btn btn-label-secondary" type="reset">Clear</button></div></form>
+        </div></div>
+      </section>
+
+      <!-- ===== REMOVE TEACHER ===== -->
+      <section id="s-remove-teacher" class="section d-none">
+        <div class="card"><h5 class="card-header">Remove Teacher</h5><div class="card-body pb-0">
+          <div class="toolbar mb-3"><input id="rmThSearch" class="form-control" placeholder="Search by name or ID"></div>
+        </div><div class="table-responsive" id="removeTeacherTable"></div></div>
+      </section>
+
+      <!-- ===== VIEW ALL TEACHERS ===== -->
+      <section id="s-teachers" class="section d-none">
+        <div class="card"><div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2"><h5 class="mb-0">All Teachers <span class="badge bg-label-primary ms-1" id="teacherCount">0</span></h5><button class="btn btn-primary btn-sm" data-goto="s-add-teacher"><i class="ti ti-plus me-1"></i>Add Teacher</button></div><div class="card-body pb-0">
+          <div class="toolbar mb-3"><input id="thSearch" class="form-control" placeholder="Search by name, ID or email"></div>
+        </div><div class="table-responsive" id="teacherTable"></div></div>
+      </section>
+
+      <!-- ===== MANAGE CLASSES ===== -->
+      <section id="s-classes" class="section d-none">
+        <div class="card mb-4"><h5 class="card-header">Create Class</h5><div class="card-body">
+          <form id="classForm" class="toolbar" novalidate>
+            <input id="clName" class="form-control" placeholder="Class name (e.g. Class 3)">
+            <select id="clTeacher" class="form-select"></select>
+            <button class="btn btn-primary" type="submit"><i class="ti ti-plus me-1"></i>Add Class</button>
+          </form>
+        </div></div>
+        <div class="card"><h5 class="card-header">Classes</h5><div class="table-responsive" id="classTable"></div></div>
+      </section>
+
+      <!-- ===== TEACHER ATTENDANCE ===== -->
+      <section id="s-tatt" class="section d-none">
+        <div class="card"><h5 class="card-header">Mark Teacher Attendance</h5><div class="card-body">
+          <div class="toolbar mb-3"><label class="form-label mb-0" for="tattDate">Date</label><input id="tattDate" type="date" class="form-control"></div>
+          <div class="attendance-actions mb-3"><button type="button" class="btn btn-outline-primary" id="tattAllPresent"><i class="ti ti-checks me-1"></i>Mark All Present</button><span class="mini-note">Choose Present, Absent or Leave for each teacher</span></div>
+          <div class="table-responsive" id="tattTable"></div>
+          <div class="row g-3 mt-2">
+            <div class="col-md-3"><div class="report-total">Present: <b id="tPresent">0</b></div></div>
+            <div class="col-md-3"><div class="report-total">Absent: <b id="tAbsent">0</b></div></div>
+            <div class="col-md-3"><div class="report-total">Leave: <b id="tLeave">0</b></div></div>
+            <div class="col-md-3"><div class="report-total">Total: <b id="tTotal">0</b></div></div>
+          </div>
+          <button class="btn btn-primary mt-3" id="tattSave"><i class="ti ti-device-floppy me-1"></i>Save Attendance</button>
+        </div></div>
+      </section>
+
+    </div>
+    <footer class="content-footer footer bg-footer-theme"><div class="container-xxl py-3 text-center">&copy; 2026 Al-Huda Schooling System &middot; Learning Today, Leading Tomorrow!</div></footer>
+    <div class="content-backdrop fade"></div></div>
+  </div>
+</div>
+<div class="layout-overlay layout-menu-toggle"></div><div class="drag-target"></div></div>
+
+<!-- Remove confirmation -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">Confirm removal</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body" id="confirmText"></div>
+  <div class="modal-footer"><button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-danger" id="confirmYes"><i class="ti ti-trash me-1"></i>Remove</button></div>
+</div></div></div>
+
+<script src="assets/vendor/libs/jquery/jquery.js"></script>
+<script src="assets/vendor/libs/popper/popper.js"></script>
+<script src="assets/vendor/js/bootstrap.js"></script>
+<script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+<script src="assets/vendor/libs/hammer/hammer.js"></script>
+<script src="assets/vendor/js/menu.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
