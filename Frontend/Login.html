@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style customizer-hide" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-no-customizer">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Al-Huda Schooling System</title>
+  <link rel="icon" type="image/png" href="assets/img/ahss-logo.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/vendor/fonts/tabler-icons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/css/prototype.css" />
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="card login-card">
+      <div class="card-body p-4 p-sm-5 text-center">
+        <img src="assets/img/ahss-logo.png" alt="Al-Huda Schooling System" class="login-logo mb-3">
+        <h4 class="mb-1 fw-bold">Al-Huda Schooling System</h4>
+        <p class="text-muted mb-4">Admin, Teacher and Student login</p>
+
+        <div id="message" class="alert alert-danger d-none text-start py-2" role="alert"></div>
+
+        <form id="loginForm" class="text-start" action="login" method="post" novalidate>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <div class="input-group input-group-merge">
+              <span class="input-group-text"><i class="ti ti-mail"></i></span>
+              <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required autofocus autocomplete="username" />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-group input-group-merge">
+              <span class="input-group-text"><i class="ti ti-lock"></i></span>
+              <input type="password" id="password" class="form-control" name="password" placeholder="Enter your password" required autocomplete="current-password" />
+              <span class="input-group-text cursor-pointer" id="togglePw" title="Show / hide password"><i class="ti ti-eye-off"></i></span>
+            </div>
+          </div>
+          <button class="btn btn-primary w-100" type="submit"><i class="ti ti-login me-1"></i>Sign in</button>
+        </form>
+
+        <div id="demoBox" class="demo-credentials text-start mt-4 d-none">
+          <div class="fw-semibold mb-2"><i class="ti ti-info-circle me-1"></i>Demo logins (click to fill)</div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-label-primary" data-fill="admin">Admin</button>
+            <button type="button" class="btn btn-sm btn-label-primary" data-fill="teacher">Teacher</button>
+            <button type="button" class="btn btn-sm btn-label-primary" data-fill="student">Student</button>
+          </div>
+        </div>
+
+        <p class="text-muted mt-4 mb-0"><small>Learning Today, Leading Tomorrow!</small></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const msgs = {
+      empty: 'Please enter your email and password.',
+      invalid: 'Wrong email or password.',
+      inactive: 'This account is not active. Please contact the admin.',
+      server: 'Server or database problem. Please try again.',
+      session: 'Please sign in first.'
+    };
+    const box = document.getElementById('message');
+    function showError(text) { box.textContent = text; box.classList.remove('d-none'); }
+
+    const err = new URLSearchParams(location.search).get('error');
+    if (err) showError(msgs[err] || 'Login failed.');
+
+    document.getElementById('togglePw').onclick = function () {
+      const p = document.getElementById('password');
+      const show = p.type === 'password';
+      p.type = show ? 'text' : 'password';
+      this.querySelector('i').className = show ? 'ti ti-eye' : 'ti ti-eye-off';
+    };
+
+    // Demo mode: only when the file is opened directly (file://).
+    // On Tomcat the form posts to the real /login servlet instead.
+    if (location.protocol === 'file:') {
+      const DEMO = {
+        admin:   { email: 'admin@ahss.edu',   password: 'admin123',   page: 'admin.html',   role: 'ADMIN' },
+        teacher: { email: 'teacher@ahss.edu', password: 'teacher123', page: 'teacher.html', role: 'TEACHER' },
+        student: { email: 'student@ahss.edu', password: 'student123', page: 'student.html', role: 'STUDENT' }
+      };
+      document.getElementById('demoBox').classList.remove('d-none');
+      document.querySelectorAll('[data-fill]').forEach(b => b.addEventListener('click', () => {
+        const d = DEMO[b.dataset.fill];
+        document.getElementById('email').value = d.email;
+        document.getElementById('password').value = d.password;
+        box.classList.add('d-none');
+      }));
+      document.getElementById('loginForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim().toLowerCase();
+        const pass = document.getElementById('password').value;
+        if (!email || !pass) return showError(msgs.empty);
+        const user = Object.values(DEMO).find(d => d.email === email && d.password === pass);
+        if (!user) return showError(msgs.invalid);
+        sessionStorage.setItem('ahss_role', user.role);
+        location.href = user.page;
+      });
+    }
+  </script>
+</body>
+</html>

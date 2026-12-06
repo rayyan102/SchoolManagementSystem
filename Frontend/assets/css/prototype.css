@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap');
+:root{--ahss:#696cff;--ink:#38415a;--muted:#8592a3;--line:#e8eaf0;--bg:#f5f5f9;--green:#71dd37;--red:#ff3e1d;--amber:#ffab00}
+body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--ink)}
+.layout-menu{box-shadow:0 2px 6px #43597112}.app-brand-link{display:flex;align-items:center}.app-brand-link img{object-fit:contain}.app-brand-text{white-space:normal}.layout-navbar{box-shadow:0 2px 6px #4359710d}.content-wrapper{min-height:calc(100vh - 110px)}
+.page-heading{font-weight:700;margin-bottom:4px}.page-subtitle{color:var(--muted);font-size:.9rem}.welcome-card{background:linear-gradient(115deg,#696cff,#8590ff);color:white;border:0;overflow:hidden}.welcome-card .muted-white{color:#e6e7ff}.welcome-card .welcome-icon{font-size:5rem;opacity:.18}.stat-card .stat-number{font-size:1.7rem;font-weight:700}.stat-card .stat-label{color:var(--muted);font-size:.86rem}.stat-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-size:1.3rem}.bg-soft-purple{background:#eeeeff;color:#696cff}.bg-soft-green{background:#e8fadf;color:#71dd37}.bg-soft-red{background:#ffe0db;color:#ff3e1d}.bg-soft-orange{background:#fff2d6;color:#ffab00}.section{animation:fade .18s ease}@keyframes fade{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
+.table thead th{font-size:.76rem;text-transform:uppercase;letter-spacing:.03em;color:#788399;background:#fafafe;white-space:nowrap}.table td{vertical-align:middle}.table .form-check{display:flex;justify-content:center;margin:0}.attendance-choice{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.attendance-choice label{font-size:.83rem}.attendance-choice input{cursor:pointer}.status-pill{border-radius:30px;padding:5px 10px;font-size:.75rem;font-weight:600}.status-present{background:#e8fadf;color:#4b9b1c}.status-absent{background:#ffe0db;color:#d83212}.status-leave{background:#fff2d6;color:#b77900}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar .form-control,.toolbar .form-select{max-width:220px}.empty-state{text-align:center;padding:40px;color:var(--muted)}.profile-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#eeeeff;color:#696cff;font-weight:700;font-size:1.1rem}.mini-note{font-size:.8rem;color:var(--muted)}.report-total{background:#f8f8ff;border:1px dashed #c9caff;border-radius:12px;padding:18px}.clickable{cursor:pointer}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top left,#e8e9ff,transparent 45%),var(--bg)}.login-card{width:min(440px,100%);border:0;box-shadow:0 12px 35px #43597118}.login-logo{width:105px;height:105px;object-fit:contain}.demo-credentials{background:#f7f7ff;border-radius:10px;padding:12px;font-size:.82rem}.form-check-input:checked{background-color:var(--ahss);border-color:var(--ahss)}.btn-primary{background:#696cff;border-color:#696cff}.btn-primary:hover{background:#5f61e6;border-color:#5f61e6}.menu-link.active{background:#eeeeff!important;color:#696cff!important}.menu-link.active .menu-icon{color:#696cff!important}
+@media(max-width:767px){.layout-navbar{margin:0 12px}.toolbar>*{width:100%;max-width:none!important}.welcome-card .welcome-icon{display:none}.table-responsive{font-size:.88rem}}
+@media print{.layout-menu,.layout-navbar,.no-print,.content-footer{display:none!important}.layout-page{padding:0!important;margin:0!important}.content-wrapper{padding:0!important}.card{box-shadow:none!important}}
+
+/* Simple one-checkbox attendance controls */
+.attendance-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.simple-attendance{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-weight:500;color:#4b9b1c}
+.simple-attendance input{width:19px;height:19px;accent-color:#696cff;cursor:pointer}
+.simple-attendance span{min-width:62px}
+
+
+/* Student profile photo */
+.profile-photo-trigger{border:0;padding:0;cursor:pointer;overflow:hidden;}
+.profile-photo-trigger img{width:100%;height:100%;object-fit:cover;}
+.student-profile-photo-wrap{width:88px;height:88px;flex:0 0 88px;}
+.student-profile-photo{width:88px;height:88px;object-fit:cover;border-radius:50%;border:3px solid #e7e7ff;}
+
+
+/* Student profile dropdown and edit panel */
+.profile-photo-trigger{display:grid;place-items:center;background:transparent;border:0;padding:0;cursor:pointer;width:40px;height:40px;border-radius:50%;}
+.profile-photo-trigger img{width:40px;height:40px;object-fit:cover;border-radius:50%;}
+.student-profile-menu{position:absolute;right:0;top:calc(100% + 12px);z-index:1080;width:310px;max-width:calc(100vw - 24px);padding:16px;background:#fff;border:1px solid #e8eaf0;border-radius:14px;box-shadow:0 12px 35px #43597124;}
+.profile-menu-heading{display:flex;flex-direction:column;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.profile-menu-heading small,.profile-menu-person small{color:var(--muted);font-size:.78rem;}
+.profile-menu-person{display:flex;align-items:center;gap:12px;padding:14px 0;}
+.profile-menu-person img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid #eeeeff;}
+.profile-menu-person div{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;}
+.profile-menu-details{display:grid;gap:10px;padding:4px 0 16px;}
+.profile-menu-details div{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.profile-menu-details span{font-size:.72rem;color:var(--muted);}
+.profile-menu-details strong{font-size:.86rem;font-weight:600;overflow-wrap:anywhere;}
+.profile-edit-backdrop{position:fixed;inset:0;z-index:2000;background:#20263b80;display:grid;place-items:center;padding:16px;overflow-y:auto;}
+.profile-edit-card{width:min(520px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 18px 50px #20263b35;}
+.edit-profile-photo{width:88px;height:88px;object-fit:cover;border-radius:50%;border:3px solid #eeeeff;}
+
+/* Responsive dashboard layout for phones and tablets */
+html,body{max-width:100%;overflow-x:hidden;}
+.layout-page,.content-wrapper,.container-xxl{min-width:0;}
+.card,.card-body,.card-header{min-width:0;}
+.table-responsive{width:100%;-webkit-overflow-scrolling:touch;}
+@media(max-width:1199.98px){
+ .layout-menu{z-index:1100;}
+ .layout-navbar{margin:12px 12px 0;width:calc(100% - 24px);}
+ .content-wrapper .container-xxl{padding-left:16px;padding-right:16px;}
+}
+@media(max-width:767.98px){
+ .layout-navbar{min-height:64px;padding:8px 12px;}
+ #pageTitle{font-size:1rem;}
+ .navbar-nav-right{gap:8px;}
+ .navbar-nav-right>div:first-child{min-width:0;}
+ .navbar-nav-right>div:first-child small{display:none;}
+ .profile-photo-trigger,.profile-photo-trigger img{width:36px;height:36px;}
+ .content-wrapper .container-xxl{padding:16px 12px;}
+ .card-body{padding:1rem;}
+ .card-header{padding:1rem;}
+ .welcome-card .card-body{align-items:flex-start!important;}
+ .welcome-card h3{font-size:1.25rem;}
+ .stat-card .stat-number{font-size:1.45rem;}
+ .toolbar{align-items:stretch;}
+ .toolbar>*{width:100%;max-width:none!important;}
+ .attendance-actions{align-items:stretch;}
+ .report-total{padding:12px;gap:8px;}
+ .student-profile-menu{position:fixed;top:76px;right:12px;width: min(340px,calc(100vw - 24px));}
+ .profile-edit-card{padding:16px;}
+ .content-footer{font-size:.78rem;padding:0 10px;}
+}
+@media(max-width:420px){
+ .layout-navbar{margin:8px 8px 0;width:calc(100% - 16px);}
+ .layout-menu-toggle{margin-right:8px!important;}
+ #pageTitle{font-size:.92rem;}
+ .profile-menu-person strong{font-size:.9rem;}
+ .table{font-size:.8rem;}
+ .table td,.table th{padding:.55rem .5rem;}
+ .welcome-card h3{font-size:1.1rem;}
+}
+@media print{.student-profile-menu,.profile-edit-backdrop{display:none!important;}}
+
+/* Admin dashboard */
+#toastBox:empty{display:none}.logout-link{cursor:pointer}.menu-header-text{letter-spacing:.06em}.menu-vertical .menu-item.mt-3{margin-top:1rem!important}
