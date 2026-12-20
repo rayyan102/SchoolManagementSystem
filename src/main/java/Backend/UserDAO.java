@@ -13,9 +13,12 @@ public User login(String email, String password) {
 
     try (Connection con = DataBaseConnection.getConnection()) {
 
-        if (con == null) {
-            return null;
-        }
+    if (con == null) {
+        System.out.println("DEBUG: Database connection is NULL!");
+        return null;
+    }
+
+    System.out.println("DEBUG: Database connection successful!");
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -43,9 +46,9 @@ public User login(String email, String password) {
 
     } catch (SQLException e) {
 
-        System.out.println("Login Failed!");
-        System.out.println(e.getMessage());
-    }
+            System.out.println("Login Failed!");
+            e.printStackTrace();
+                            }
 
     return null;
 }
