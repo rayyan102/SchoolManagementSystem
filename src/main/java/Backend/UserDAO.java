@@ -1,3 +1,4 @@
+
 package Backend;
 
 import java.sql.Connection;
@@ -6,51 +7,62 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class UserDAO {
-  
-public User login(String email, String password) {
 
-    String sql = "SELECT * FROM users WHERE email = ? AND pass = ?";
+    public User login(String email, String password) {
 
-    try (Connection con = DataBaseConnection.getConnection()) {
+        String sql = "SELECT * FROM users WHERE LOWER(email) = LOWER(?) AND pass = ?";
 
-    if (con == null) {
-        System.out.println("DEBUG: Database connection is NULL!");
-        return null;
-    }
+        try (Connection con = DataBaseConnection.getConnection()) {
 
-    System.out.println("DEBUG: Database connection successful!");
+            if (con == null) {
+                System.err.println("LOGIN ERROR: Database connection is NULL!");
+                return null;
+            }
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            System.out.println("LOGIN DEBUG: Database connection successful.");
 
-            ps.setString(1, email);
-            ps.setString(2, password);
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
 
-            try (ResultSet rs = ps.executeQuery()) {
+                ps.setString(1, email);
+                ps.setString(2, password);
 
-                if (rs.next()) {
+                try (ResultSet rs = ps.executeQuery()) {
 
-                    int userId = rs.getInt("USER_ID");
-                    String userEmail = rs.getString("EMAIL");
-                    String userPassword = rs.getString("PASS");
-                    String userRole = rs.getString("USER_ROLE");
+                    if (rs.next()) {
 
-                    return new User(
-                        userId,
-                        userEmail,
-                        userPassword,
-                        userRole
-                    );
+                        int userId = rs.getInt("USER_ID");
+                        String userEmail = rs.getString("EMAIL");
+                        String userPassword = rs.getString("PASS");
+                        String userRole = rs.getString("USER_ROLE");
+
+                        System.out.println("LOGIN DEBUG: User found. Role = " + userRole);
+
+                        return new User(
+                            userId,
+                            userEmail,
+                            userPassword,
+                            userRole
+                        );
+                    }
+
+                    System.out.println("LOGIN DEBUG: No matching user found.");
+                    return null;
                 }
             }
-        }
 
-    } catch (SQLException e) {
+        } catch (SQLException e) {
 
-            System.out.println("Login Failed!");
+            System.err.println("LOGIN DATABASE ERROR:");
             e.printStackTrace();
-                            }
 
-    return null;
-}
+            return null;
 
+        } catch (Exception e) {
+
+            System.err.println("LOGIN UNEXPECTED ERROR:");
+            e.printStackTrace();
+
+            return null;
+        }
+    }
 }

@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class TeacherAttendanceDao {
 
@@ -177,4 +178,39 @@ public class TeacherAttendanceDao {
         return list;
     }
 
+    // ------------------------------------------------------------------
+    // Additions: save a whole day in one transaction (insert or update).
+    // ------------------------------------------------------------------
+
+    /** Active teachers with their status for the date (null when not marked). */
+    public List<Map<String, Object>> listForDate(LocalDate date) throws SQLException {
+        return DbUtil.query(
+                "SELECT t.teacher_id, t.full_name, a.status "
+              + "FROM teacher t LEFT JOIN teacher_attendance a "
+              + "ON a.teacher_id = t.teacher_id AND a.attendance_date = ? "
+              + "WHERE t.status = 'ACTIVE' ORDER BY t.teacher_id",
+                date);
+    }
+
+    public int saveAll(LocalDate date, List<Integer> teacherIds, List<String> statuses,
+                       int adminId) throws SQLException {
+        return DbUtil.tx(con -> {
+            int saved = 0;
+            for (int i = 0; i < teacherIds.size(); i++) {
+                int updated = DbUtil.update(con,
+                        "UPDATE teacher_attendance SET status = ?, admin_id = ? "
+                      + "WHERE teacher_id = ? AND attendance_date = ?",
+                        statuses.get(i), adminId, teacherIds.get(i), date);
+                if (updated == 0) {
+                    DbUtil.update(con,
+                            "INSERT INTO teacher_attendance "
+                          + "(teacher_id, attendance_date, status, admin_id) "
+                          + "VALUES (?, ?, ?, ?)",
+                            teacherIds.get(i), date, statuses.get(i), adminId);
+                }
+                saved++;
+            }
+            return saved;
+        });
+    }
 }

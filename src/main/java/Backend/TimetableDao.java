@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class TimetableDao {
 
@@ -239,4 +240,68 @@ public class TimetableDao {
         }
     }
 
+    // ------------------------------------------------------------------
+    // Additions for the dashboards (joined names, validation helpers).
+    // The original methods above are unchanged.
+    // ------------------------------------------------------------------
+
+    private static final String DETAIL_SELECT =
+            "SELECT t.timetable_id, t.class_id, c.class_name, t.subject_id, "
+          + "s.subject_name, t.teacher_id, tc.full_name AS teacher_name, "
+          + "t.day_of_week, t.start_time, t.end_time "
+          + "FROM timetable t "
+          + "JOIN classes c ON c.class_id = t.class_id "
+          + "JOIN subject s ON s.subject_id = t.subject_id "
+          + "JOIN teacher tc ON tc.teacher_id = t.teacher_id ";
+
+    private static final String DAY_ORDER =
+            "ORDER BY CASE t.day_of_week WHEN 'MONDAY' THEN 1 WHEN 'TUESDAY' THEN 2 "
+          + "WHEN 'WEDNESDAY' THEN 3 WHEN 'THURSDAY' THEN 4 WHEN 'FRIDAY' THEN 5 "
+          + "ELSE 6 END, t.start_time, c.class_name";
+
+    /** Timetable rows with class, subject and teacher names. 0 = no filter. */
+    public List<Map<String, Object>> listDetailed(int classId, int teacherId)
+            throws SQLException {
+        StringBuilder sql = new StringBuilder(DETAIL_SELECT).append("WHERE 1 = 1 ");
+        List<Object> params = new ArrayList<>();
+        if (classId > 0) {
+            sql.append("AND t.class_id = ? ");
+            params.add(classId);
+        }
+        if (teacherId > 0) {
+            sql.append("AND t.teacher_id = ? ");
+            params.add(teacherId);
+        }
+        sql.append(DAY_ORDER);
+        return DbUtil.query(sql.toString(), params.toArray());
+    }
+
+    /** True when the teacher is assigned to this class and subject (active teacher). */
+    public boolean isAssigned(int classId, int subjectId, int teacherId)
+            throws SQLException {
+        return DbUtil.count(
+                "SELECT COUNT(*) FROM teacher_assignment ta "
+              + "JOIN teacher t ON t.teacher_id = ta.teacher_id "
+              + "WHERE ta.class_id = ? AND ta.subject_id = ? "
+              + "AND ta.teacher_id = ? AND t.status = 'ACTIVE'",
+                classId, subjectId, teacherId) > 0;
+    }
+
+    /**
+     * Finds a slot of the same class (column = "class_id") or the same
+     * teacher (column = "teacher_id") that overlaps the given time range.
+     * excludeId is the entry being edited (0 when adding).
+     */
+    public Map<String, Object> findOverlap(String column, int id, String day,
+                                           String start, String end, int excludeId)
+            throws SQLException {
+        if (!"class_id".equals(column) && !"teacher_id".equals(column)) {
+            throw new IllegalArgumentException("Invalid column");
+        }
+        return DbUtil.one(
+                DETAIL_SELECT + "WHERE t." + column + " = ? AND t.day_of_week = ? "
+              + "AND t.start_time < ? AND t.end_time > ? AND t.timetable_id <> ? "
+              + "ORDER BY t.start_time",
+                id, day, end, start, excludeId);
+    }
 }

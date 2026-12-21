@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class StudentAttendanceDao {
 
@@ -183,4 +184,43 @@ public class StudentAttendanceDao {
         return list;
     }
 
+    // ------------------------------------------------------------------
+    // Additions: class sheet and save-all (insert or update) for teachers.
+    // ------------------------------------------------------------------
+
+    /** Every student of the class with the status for the date (null = not marked). */
+    public List<Map<String, Object>> sheet(int classId, LocalDate date)
+            throws SQLException {
+        return DbUtil.query(
+                "SELECT s.student_id, s.full_name, a.status "
+              + "FROM student s LEFT JOIN student_attendance a "
+              + "ON a.student_id = s.student_id AND a.attendance_date = ? "
+              + "WHERE s.class_id = ? ORDER BY s.student_id",
+                date, classId);
+    }
+
+    public int saveAll(int classId, LocalDate date, List<Integer> studentIds,
+                       List<String> statuses, int teacherId) throws SQLException {
+        return DbUtil.tx(con -> {
+            int saved = 0;
+            for (int i = 0; i < studentIds.size(); i++) {
+                int updated = DbUtil.update(con,
+                        "UPDATE student_attendance SET status = ?, class_id = ?, "
+                      + "marked_by_teacher_id = ? "
+                      + "WHERE student_id = ? AND attendance_date = ?",
+                        statuses.get(i), classId, teacherId,
+                        studentIds.get(i), date);
+                if (updated == 0) {
+                    DbUtil.update(con,
+                            "INSERT INTO student_attendance (student_id, class_id, "
+                          + "attendance_date, status, marked_by_teacher_id) "
+                          + "VALUES (?, ?, ?, ?, ?)",
+                            studentIds.get(i), classId, date, statuses.get(i),
+                            teacherId);
+                }
+                saved++;
+            }
+            return saved;
+        });
+    }
 }

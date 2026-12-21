@@ -1,1 +1,391 @@
-<!DOCTYPE html><html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-no-customizer"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Teacher Dashboard | AHSS</title><link rel="icon" type="image/png" href="assets/img/ahss-logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="assets/vendor/fonts/tabler-icons.css"><link rel="stylesheet" href="assets/vendor/css/core.css"><link rel="stylesheet" href="assets/vendor/css/theme-default.css"><link rel="stylesheet" href="assets/css/demo.css"><link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css"><link rel="stylesheet" href="assets/css/prototype.css"><script src="assets/vendor/js/helpers.js"></script><script src="assets/js/config.js"></script></head><body data-role="TEACHER"><div class="layout-wrapper layout-content-navbar"><div class="layout-container"><aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme"><div class="app-brand demo"><a href="teacher.html" class="app-brand-link"><img src="assets/img/ahss-logo.png" alt="AHSS" width="42" height="42"><span class="app-brand-text demo menu-text fw-bold ms-2" style="font-size:1rem;line-height:1.2">Al-Huda<br>Schooling System</span></a><a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto"><i class="ti menu-toggle-icon d-none d-xl-block ti-sm align-middle"></i><i class="ti ti-x d-block d-xl-none ti-sm align-middle"></i></a></div><div class="menu-inner-shadow"></div><ul class="menu-inner py-1"><li class="menu-item"><a href="#" class="menu-link" data-section="s-home"><i class="menu-icon tf-icons ti ti-smart-home"></i><div>Dashboard</div></a></li><li class="menu-item"><a href="#" class="menu-link" data-section="s-classes"><i class="menu-icon tf-icons ti ti-school"></i><div>My Classes</div></a></li><li class="menu-item"><a href="#" class="menu-link" data-section="s-att"><i class="menu-icon tf-icons ti ti-clipboard-check"></i><div>Student Attendance</div></a></li><li class="menu-item"><a href="#" class="menu-link" data-section="s-tt"><i class="menu-icon tf-icons ti ti-clock"></i><div>Timetable</div></a></li><li class="menu-item"><a href="#" class="menu-link" data-section="s-res"><i class="menu-icon tf-icons ti ti-writing"></i><div>Create Results</div></a></li><li class="menu-item"><a href="#" class="menu-link" data-section="s-rep"><i class="menu-icon tf-icons ti ti-report"></i><div>Student Reports</div></a></li></ul></aside><div class="layout-page"><nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar"><div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none"><a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="ti ti-menu-2 ti-sm"></i></a></div><div class="navbar-nav-right d-flex align-items-center w-100"><div><h5 class="mb-0" id="pageTitle">Teacher Dashboard</h5><small class="text-muted">Al-Huda Schooling System</small></div><ul class="navbar-nav flex-row align-items-center ms-auto"><li class="nav-item me-3 text-end d-none d-sm-block"><span class="fw-semibold d-block" id="userName"></span><small class="text-muted">Teacher · ID: <span id="userId"></span></small></li><li class="nav-item"><div class="avatar avatar-online"><img src="assets/img/1.png" alt="Profile" class="h-auto rounded-circle"></div></li></ul></div></nav><div class="content-wrapper"><div class="container-xxl flex-grow-1 container-p-y"><section id="s-home" class="section d-none"><div class="row g-4 mb-4"><div class="col-12"><div class="card welcome-card"><div class="card-body d-flex justify-content-between align-items-center"><div><h3 class="text-white mb-2">Welcome back, <span data-name>Teacher One</span>!</h3><p class="muted-white mb-0">Here is your teaching overview for today.</p></div><i class="ti ti-school welcome-icon"></i></div></div></div><div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body d-flex justify-content-between"><div><div class="stat-number" id="tClasses">2</div><div class="stat-label">Assigned Classes</div></div><span class="stat-icon bg-soft-purple"><i class="ti ti-school"></i></span></div></div></div><div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body d-flex justify-content-between"><div><div class="stat-number" id="tStudents">8</div><div class="stat-label">My Students</div></div><span class="stat-icon bg-soft-green"><i class="ti ti-users"></i></span></div></div></div><div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body d-flex justify-content-between"><div><div class="stat-number" id="tMarked">0</div><div class="stat-label">Attendance Marked Today</div></div><span class="stat-icon bg-soft-orange"><i class="ti ti-clipboard-check"></i></span></div></div></div><div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body d-flex justify-content-between"><div><div class="stat-number">6</div><div class="stat-label">Subjects / Periods</div></div><span class="stat-icon bg-soft-red"><i class="ti ti-book"></i></span></div></div></div></div></section><section id="s-classes" class="section d-none"><div class="card mb-4"><div class="card-header d-flex justify-content-between align-items-center"><h5 class="mb-0">Assigned Classes</h5></div><div class="table-responsive" data-render="teacherClasses"></div></div></section><section id="s-att" class="section d-none"><div class="card mb-4"><div class="card-header d-flex justify-content-between align-items-center"><h5 class="mb-0">Mark Student Attendance</h5></div><div class="card-body"><div class="toolbar mb-3"><label class="form-label mb-0">Class</label><select id="attendanceClass" class="form-select"><option>Class 1</option><option>Class 2</option></select><label class="form-label mb-0">Date</label><input id="attendanceDate" type="date" class="form-control"></div><div class="attendance-actions mb-3"><button type="button" class="btn btn-outline-primary" onclick="markAllPresent()"><i class="ti ti-checks me-1"></i>Mark All Present</button><span class="mini-note">Checked = Present · Unchecked = Absent</span></div><div id="attendanceTable" class="table-responsive"></div><div class="row g-3 mt-2"><div class="col-md-4"><div class="report-total">Present: <b id="presentCount">0</b></div></div><div class="col-md-4"><div class="report-total">Absent: <b id="absentCount">0</b></div></div><div class="col-md-4"><div class="report-total">Total Students: <b id="totalCount">0</b></div></div></div><button class="btn btn-primary mt-3" onclick="saveAttendance()"><i class="ti ti-device-floppy me-1"></i>Save Attendance</button><span id="attendanceSaved" class="ms-3 text-success"></span></div></div></section><section id="s-tt" class="section d-none"><div class="card mb-4"><div class="card-header d-flex justify-content-between align-items-center"><h5 class="mb-0">Weekly Timetable</h5></div><div class="card-body"><div class="table-responsive" data-render="timetable"></div></div></div></section><section id="s-res" class="section d-none"><div class="card mb-4"><div class="card-header d-flex justify-content-between align-items-center"><h5 class="mb-0">Create Student Results</h5></div><div class="card-body"><div class="toolbar mb-3"><select id="resultClass" class="form-select"><option>Class 1</option><option>Class 2</option></select><select id="resultSubject" class="form-select"><option>Mathematics</option><option>English</option><option>Science</option><option>Urdu</option></select><select id="resultExam" class="form-select"><option>Mid Term</option><option>Final Term</option><option>Quiz 1</option></select><input id="totalMarks" type="number" min="1" value="100" class="form-control" placeholder="Total marks"></div><div id="resultEntryTable" class="table-responsive"></div><button class="btn btn-primary mt-3" onclick="saveResults()">Save Results</button><span id="resultSaved" class="ms-3 text-success"></span></div></div></section><section id="s-rep" class="section d-none"><div class="card mb-4"><div class="card-header d-flex justify-content-between align-items-center"><h5 class="mb-0">Student Reports</h5></div><div class="card-body"><div class="toolbar mb-3"><select id="reportClass" class="form-select"><option>All Classes</option><option>Class 1</option><option>Class 2</option></select><input id="reportSearch" class="form-control" placeholder="Search student name or ID" oninput="renderTeacherReports()"></div><div id="teacherReportsTable" class="table-responsive"></div></div></div></section></div><footer class="content-footer footer bg-footer-theme"><div class="container-xxl py-3 text-center">© 2026 Al-Huda Schooling System · Learning Today, Leading Tomorrow!</div></footer><div class="content-backdrop fade"></div></div></div></div><div class="layout-overlay layout-menu-toggle"></div><div class="drag-target"></div></div><script src="assets/vendor/libs/jquery/jquery.js"></script><script src="assets/vendor/libs/popper/popper.js"></script><script src="assets/vendor/js/bootstrap.js"></script><script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script><script src="assets/vendor/libs/hammer/hammer.js"></script><script src="assets/vendor/js/menu.js"></script><script src="assets/js/main.js"></script><script src="js/prototype.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr"
+data-theme="theme-default"
+data-assets-path="assets/"
+data-template="vertical-menu-template-no-customizer">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard | AHSS</title>
+  <link rel="icon" type="image/png" href="assets/img/ahss-logo.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/vendor/fonts/tabler-icons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <link rel="stylesheet" href="assets/css/prototype.css" />
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+</head>
+
+<body data-role="TEACHER">
+
+<div class="layout-wrapper layout-content-navbar">
+<div class="layout-container">
+
+  <!-- SIDEBAR -->
+  <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+    <div class="app-brand demo">
+      <a href="Teacher.html" class="app-brand-link">
+        <img src="assets/img/ahss-logo.png" alt="AHSS" width="42" height="42">
+        <span class="app-brand-text demo menu-text fw-bold ms-2"
+        style="font-size:1rem;line-height:1.2">Al-Huda<br>Schooling System</span>
+      </a>
+      <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+        <i class="ti menu-toggle-icon d-none d-xl-block ti-sm align-middle"></i>
+        <i class="ti ti-x d-block d-xl-none ti-sm align-middle"></i>
+      </a>
+    </div>
+    <div class="menu-inner-shadow"></div>
+    <ul class="menu-inner py-1">
+      <li class="menu-item">
+        <a href="#" class="menu-link" data-section="s-home">
+          <i class="menu-icon tf-icons ti ti-smart-home"></i>
+          <div>Dashboard</div>
+        </a>
+      </li>
+      <li class="menu-item">
+        <a href="#" class="menu-link" data-section="s-classes">
+          <i class="menu-icon tf-icons ti ti-school"></i>
+          <div>My Classes</div>
+        </a>
+      </li>
+      <li class="menu-item">
+        <a href="#" class="menu-link" data-section="s-att">
+          <i class="menu-icon tf-icons ti ti-clipboard-check"></i>
+          <div>Student Attendance</div>
+        </a>
+      </li>
+      <li class="menu-item">
+        <a href="#" class="menu-link" data-section="s-tt">
+          <i class="menu-icon tf-icons ti ti-clock"></i>
+          <div>Timetable</div>
+        </a>
+      </li>
+      <li class="menu-item">
+        <a href="#" class="menu-link" data-section="s-res">
+          <i class="menu-icon tf-icons ti ti-writing"></i>
+          <div>Exams &amp; Results</div>
+        </a>
+      </li>
+      <li class="menu-item">
+        <a href="#" class="menu-link" data-section="s-rep">
+          <i class="menu-icon tf-icons ti ti-report"></i>
+          <div>Student Reports</div>
+        </a>
+      </li>
+
+      <li class="menu-item mt-3">
+        <a href="logout" class="menu-link logout-link">
+          <i class="menu-icon tf-icons ti ti-logout"></i>
+          <div>Logout</div>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN PAGE -->
+  <div class="layout-page">
+    <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
+    id="layout-navbar">
+      <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+        <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+          <i class="ti ti-menu-2 ti-sm"></i>
+        </a>
+      </div>
+      <div class="navbar-nav-right d-flex align-items-center w-100">
+        <div>
+          <h5 class="mb-0" id="pageTitle">Teacher Dashboard</h5>
+          <small class="text-muted">Al-Huda Schooling System</small>
+        </div>
+        <ul class="navbar-nav flex-row align-items-center ms-auto">
+          <li class="nav-item me-3 text-end d-none d-sm-block">
+            <span class="fw-semibold d-block" id="userName"></span>
+            <small class="text-muted">Teacher &middot; ID: <span id="userId"></span></small>
+          </li>
+          <li class="nav-item">
+            <div class="avatar avatar-online">
+              <img src="assets/img/1.png" alt="Profile" class="h-auto rounded-circle">
+            </div>
+          </li>
+          <li class="nav-item ms-3">
+            <a class="btn btn-sm btn-outline-primary logout-link" href="logout">
+              <i class="ti ti-logout me-1"></i>
+              <span class="d-none d-sm-inline">Logout</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="content-wrapper">
+      <div class="container-xxl flex-grow-1 container-p-y">
+        <div id="toastBox"></div>
+
+        <!-- DASHBOARD -->
+        <section id="s-home" class="section d-none">
+          <div class="row g-4 mb-4">
+            <div class="col-12">
+              <div class="card welcome-card">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                  <div>
+                    <h3 class="text-white mb-2">Welcome back, <span data-name></span>!</h3>
+                    <p class="muted-white mb-0">Here is your teaching overview.</p>
+                  </div>
+                  <i class="ti ti-school welcome-icon"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card stat-card">
+                <div class="card-body d-flex justify-content-between">
+                  <div>
+                    <div class="stat-number" id="tClasses">0</div>
+                    <div class="stat-label">Assigned Classes</div>
+                  </div>
+                  <span class="stat-icon bg-soft-purple"><i class="ti ti-school"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card stat-card">
+                <div class="card-body d-flex justify-content-between">
+                  <div>
+                    <div class="stat-number" id="tStudents">0</div>
+                    <div class="stat-label">My Students</div>
+                  </div>
+                  <span class="stat-icon bg-soft-green"><i class="ti ti-users"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card stat-card">
+                <div class="card-body d-flex justify-content-between">
+                  <div>
+                    <div class="stat-number" id="tMarked">0</div>
+                    <div class="stat-label">Attendance Marked Today</div>
+                  </div>
+                  <span class="stat-icon bg-soft-orange"><i class="ti ti-clipboard-check"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card stat-card">
+                <div class="card-body d-flex justify-content-between">
+                  <div>
+                    <div class="stat-number" id="tPeriods">0</div>
+                    <div class="stat-label">Periods per Week</div>
+                  </div>
+                  <span class="stat-icon bg-soft-red"><i class="ti ti-book"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h5 class="card-header">Today's Schedule</h5>
+            <div class="table-responsive" id="todayTable"></div>
+          </div>
+        </section>
+
+        <!-- MY CLASSES -->
+        <section id="s-classes" class="section d-none">
+          <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Assigned Classes</h5>
+            </div>
+            <div class="table-responsive" id="classesTable"></div>
+          </div>
+        </section>
+
+        <!-- STUDENT ATTENDANCE -->
+        <section id="s-att" class="section d-none">
+          <div class="card mb-4">
+            <div class="card-header"><h5 class="mb-0">Mark Student Attendance</h5></div>
+            <div class="card-body">
+              <div class="toolbar mb-3">
+                <label class="form-label mb-0" for="attClass">Class</label>
+                <select id="attClass" class="form-select"></select>
+                <label class="form-label mb-0" for="attDate">Date</label>
+                <input id="attDate" type="date" class="form-control">
+              </div>
+              <div class="attendance-actions mb-3">
+                <button type="button" class="btn btn-outline-primary" id="attAllPresent">
+                  <i class="ti ti-checks me-1"></i>Mark All Present
+                </button>
+                <span class="mini-note">Choose Present, Absent or Leave for each student</span>
+              </div>
+              <div id="attTable" class="table-responsive"></div>
+              <div class="row g-3 mt-2">
+                <div class="col-md-3"><div class="report-total">Present: <b id="aPresent">0</b></div></div>
+                <div class="col-md-3"><div class="report-total">Absent: <b id="aAbsent">0</b></div></div>
+                <div class="col-md-3"><div class="report-total">Leave: <b id="aLeave">0</b></div></div>
+                <div class="col-md-3"><div class="report-total">Total: <b id="aTotal">0</b></div></div>
+              </div>
+              <button class="btn btn-primary mt-3" id="attSave">
+                <i class="ti ti-device-floppy me-1"></i>Save Attendance
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TIMETABLE (own schedule) -->
+        <section id="s-tt" class="section d-none">
+          <div class="card mb-4">
+            <div class="card-header"><h5 class="mb-0">My Weekly Timetable</h5></div>
+            <div class="card-body">
+              <div class="table-responsive" id="ttTable"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXAMS AND RESULTS -->
+        <section id="s-res" class="section d-none">
+          <div class="card mb-4">
+            <h5 class="card-header">Create Exam</h5>
+            <div class="card-body">
+              <form id="examForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label" for="exClass">Class</label>
+                    <select id="exClass" class="form-select"></select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="exSubject">Subject</label>
+                    <select id="exSubject" class="form-select"></select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="exName">Exam name</label>
+                    <input id="exName" class="form-control" placeholder="Mid Term">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="exDate">Exam date</label>
+                    <input id="exDate" type="date" class="form-control">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="exTotal">Total marks</label>
+                    <input id="exTotal" type="number" min="1" max="999" value="100" class="form-control">
+                  </div>
+                </div>
+                <button class="btn btn-primary mt-3" type="submit">
+                  <i class="ti ti-plus me-1"></i>Create Exam
+                </button>
+              </form>
+            </div>
+          </div>
+          <div class="card mb-4">
+            <h5 class="card-header">My Exams</h5>
+            <div class="table-responsive" id="examTable"></div>
+          </div>
+          <div class="card d-none" id="resultCard">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <h5 class="mb-0" id="resultTitle">Results</h5>
+              <small class="text-muted" id="resultNote"></small>
+            </div>
+            <div class="card-body">
+              <div id="resultTable" class="table-responsive"></div>
+              <button class="btn btn-primary mt-3" id="resultSave">
+                <i class="ti ti-device-floppy me-1"></i>Save Results
+              </button>
+              <span class="mini-note ms-2">Leave a mark empty to remove that result.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="s-rep" class="section d-none">
+          <div class="card mb-4">
+            <div class="card-header"><h5 class="mb-0">Student Reports</h5></div>
+            <div class="card-body">
+              <div class="toolbar mb-3">
+                <select id="repClass" class="form-select"></select>
+                <select id="repPeriod" class="form-select" style="max-width:200px">
+                <option value="week">Last 7 days</option>
+                <option value="month">Last 30 days</option>
+                <option value="all">All time</option>
+              </select>
+                <input id="repSearch" class="form-control" placeholder="Search student name or ID">
+              </div>
+              <div id="repTable" class="table-responsive"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+      <footer class="content-footer footer bg-footer-theme">
+        <div class="container-xxl py-3 text-center">
+          &copy; 2026 Al-Huda Schooling System &middot; Learning Today, Leading Tomorrow!
+        </div>
+      </footer>
+      <div class="content-backdrop fade"></div>
+    </div>
+  </div>
+</div>
+<div class="layout-overlay layout-menu-toggle"></div>
+<div class="drag-target"></div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Please confirm</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="confirmText"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmYes">
+          <i class="ti ti-check me-1"></i>Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editTitle">Edit</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-danger d-none" id="editError"></div>
+        <div id="editBody"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="editSave"><i class="ti ti-device-floppy me-1"></i>Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT DETAIL MODAL -->
+<div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="detailTitle">Student report</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/libs/jquery/jquery.js"></script>
+<script src="assets/vendor/libs/popper/popper.js"></script>
+<script src="assets/vendor/js/bootstrap.js"></script>
+<script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+<script src="assets/vendor/libs/hammer/hammer.js"></script>
+<script src="assets/vendor/js/menu.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="js/common.js?v=20261221"></script>
+<script src="js/teacher.js?v=20261221"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-
+package Backend;
 public class Timetable {
 
     private int timetableId;
